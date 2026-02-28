@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Kryscon Group | Get In Touch</title>
+  <link rel="shortcut icon" href="assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  <!-- Navigation Header -->
+  <header>
+    <nav class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.png" alt="Kryscon Group Logo">
+        <span>KRYSCON</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+        <span class="menu-icon" aria-hidden="true">☰</span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="careers/index.php">Careers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-overlay" aria-hidden="true">
+      <div class="nav-panel">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="careers/index.php">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 50%, #1e3a8a 100%), url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&q=80'); background-size: cover; background-position: center; background-blend-mode: overlay;">
+    <div class="hero-content">
+      <h1>Contact Kryscon Group</h1>
+      <p>Let's Connect. Let's Collaborate. Let's Create Excellence.</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <div class="container">
+
+      <!-- Contact Info with Images -->
+      <section>
+        <h2>Get In Touch</h2>
+        <div class="grid">
+          <div class="grid-item" style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=350&q=80" alt="Headquarters" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+            <h3 style="margin-top: 0; color: var(--secondary-color);">Corporate Headquarters</h3>
+            <p><strong>Location:</strong><br>Istanbul, Turkey</p>
+            <p><strong>Phone:</strong><br><a href="tel:+16479512607">+1647 951-2607</a></p>
+            <p><strong>Email:</strong><br><a href="mailto:info@kryscon.com">info@kryscon.com</a></p>
+          </div>
+
+          <div class="grid-item" style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=350&q=80" alt="Business" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+            <h3 style="margin-top: 0; color: var(--secondary-color);">Business Inquiries</h3>
+            <p><strong>For Services & Partnerships:</strong><br><a href="mailto:business@kryscon.com">business@kryscon.com</a></p>
+            <p><strong>Strategic Partnerships:</strong><br><a href="mailto:partnerships@kryscon.com">partnerships@kryscon.com</a></p>
+            <p><strong>Fast Response:</strong><br>24-48 hour reply commitment</p>
+          </div>
+
+          <div class="grid-item" style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1552993773-41554fca19ee?w=350&q=80" alt="Careers" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+            <h3 style="margin-top: 0; color: var(--secondary-color);">Talent & Careers</h3>
+            <p><strong>Join Our Team:</strong><br><a href="mailto:careers@kryscon.com">careers@kryscon.com</a></p>
+            <p><strong>Global Opportunities:</strong><br>Submit your resume and portfolio</p>
+            <p><strong>Internships:</strong><br>We welcome driven students and early-career professionals</p>
+          </div>
+
+          <div class="grid-item" style="text-align: center;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=350&q=80" alt="Management" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px;">
+            <h3 style="margin-top: 0; color: var(--secondary-color);">Management</h3>
+            <p><strong>Executive Contacts:</strong><br><a href="mailto:kryscon@kryscon.com">kryscon@kryscon.com</a></p>
+            <p><strong>For Critical Matters:</strong><br>Direct management communication</p>
+            <p><strong>Media Inquiries:</strong><br>PR coordination available</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section>
+        <h2>Send us a Message</h2>
+        <div class="contact-form">
+          <form onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+              <label for="company">Company / Organization</label>
+              <input type="text" id="company" name="company">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone">
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <input type="text" id="subject" name="subject" required>
+            </div>
+
+            <div class="form-group">
+              <label for="inquiry-type">Type of Inquiry *</label>
+              <select id="inquiry-type" name="inquiry-type" required style="width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 5px; font-family: inherit; font-size: 16px;">
+                <option value="">Select an option...</option>
+                <option value="services">Services Inquiry</option>
+                <option value="partnership">Partnership Opportunity</option>
+                <option value="employment">Employment / Careers</option>
+                <option value="business">Business Development</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; text-align: center;">Send Message</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Response Info -->
+      <section style="background: #f8f9fa; padding: 30px; border-radius: 8px;">
+        <h3 style="text-align: center; color: var(--primary-color);">Response Times</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 30px;">
+          <div style="text-align: center;">
+            <h4 style="color: var(--secondary-color);">Business Inquiries</h4>
+            <p><strong>24-48 hours</strong></p>
+          </div>
+          <div style="text-align: center;">
+            <h4 style="color: var(--secondary-color);">Career Applications</h4>
+            <p><strong>3-5 business days</strong></p>
+          </div>
+          <div style="text-align: center;">
+            <h4 style="color: var(--secondary-color);">Partnership Discussions</h4>
+            <p><strong>1-2 business days</strong></p>
+          </div>
+          <div style="text-align: center;">
+            <h4 style="color: var(--secondary-color);">Emergency/Urgent</h4>
+            <p><strong>Call directly</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Office Locations -->
+      <section>
+        <h2>Global Presence</h2>
+        <p style="text-align: center; margin-bottom: 40px;">While our headquarters are in Istanbul, we maintain operations and partnerships across multiple continents:</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+          <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary-color); text-align: center;">
+            <h4>Europe</h4>
+            <p>Multi-country operations and regional partnerships</p>
+          </div>
+          <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary-color); text-align: center;">
+            <h4>Middle East</h4>
+            <p>Strategic energy sector operations</p>
+          </div>
+          <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary-color); text-align: center;">
+            <h4>Africa</h4>
+            <p>Energy development and infrastructure projects</p>
+          </div>
+          <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary-color); text-align: center;">
+            <h4>Asia</h4>
+            <p>Expanding operations and market presence</p>
+          </div>
+          <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary-color); text-align: center;">
+            <h4>Americas</h4>
+            <p>North and South American project portfolios</p>
+          </div>
+          <div style="background: #f0f7ff; padding: 20px; border-radius: 8px; border-left: 4px solid var(--secondary-color); text-align: center;">
+            <h4>Talent Network</h4>
+            <p>50+ countries with skilled professionals</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Follow Us -->
+      <section style="background: linear-gradient(135deg, var(--primary-color) 0%, #1e40af 100%); color: white; padding: 50px 30px; border-radius: 8px; text-align: center;">
+        <h2 style="color: white; margin-bottom: 20px;">Follow Our Global Journey</h2>
+        <p style="font-size: 18px; margin-bottom: 30px;">Stay updated on our latest projects, innovations, and industry insights across all platforms.</p>
+        <div class="social-links" style="justify-content: center;">
+          <a href="https://www.linkedin.com/company/kryscon-group/" target="_blank" title="LinkedIn">𝐋𝐢𝐧𝐤𝐞𝐝𝐈𝐧</a>
+          <a href="#" title="Facebook">Facebook</a>
+          <a href="#" title="Twitter">𝕏</a>
+          <a href="#" title="Instagram">Instagram</a>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section>
+        <h2>Frequently Asked Questions</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+          <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; color: var(--primary-color); cursor: pointer;" onclick="toggleAnswer(this)">How quickly can Kryscon respond to inquiries?</h4>
+            <p style="margin-bottom: 0; display: none; margin-top: 10px;">We commit to responding to business inquiries within 24-48 hours. Career inquiries typically receive a response within 3-5 business days. For urgent matters, please call our main line at +1647 951-2607.</p>
+          </div>
+
+          <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; color: var(--primary-color); cursor: pointer;" onclick="toggleAnswer(this)">What types of projects does Kryscon typically work on?</h4>
+            <p style="margin-bottom: 0; display: none; margin-top: 10px;">We work on projects across oil & gas operations, renewable energy development, construction and real estate development, and human capital solutions. Our global reach spans 50+ countries with projects ranging from small specialized services to multi-million dollar comprehensive solutions.</p>
+          </div>
+
+          <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; color: var(--primary-color); cursor: pointer;" onclick="toggleAnswer(this)">Do you accept inquiries from smaller or startup companies?</h4>
+            <p style="margin-bottom: 0; display: none; margin-top: 10px;">Absolutely! While we work with major international companies, we also partner with emerging companies and innovative startups. We customize our service offerings to match the scale and scope of your needs and budget.</p>
+          </div>
+
+          <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; color: var(--primary-color); cursor: pointer;" onclick="toggleAnswer(this)">How do I apply for a position at Kryscon?</h4>
+            <p style="margin-bottom: 0; display: none; margin-top: 10px;">You can apply by sending your resume and career interests to careers@kryscon.com. Check our careers page for current openings or contact our talent team directly about opportunities that match your expertise and career goals.</p>
+          </div>
+
+          <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin-bottom: 20px;">
+            <h4 style="margin-top: 0; color: var(--primary-color); cursor: pointer;" onclick="toggleAnswer(this)">What are Kryscon's core certifications and compliance standards?</h4>
+            <p style="margin-bottom: 0; display: none; margin-top: 10px;">We maintain ISO 9001:2015 (Quality), ISO 14001:2015 (Environmental), ISO 45001:2018 (Occupational Health & Safety), and OHSAS 18001:2007 certifications. We comply with international standards and regulatory requirements across all operating regions.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+  <script src="js/nav.js"></script>
+  <script src="js/images.js"></script>
+
+</body>
+</html>
+          <h4>About Kryscon</h4>
+          <p>Global leader in energy services, renewable solutions, construction, and human capital excellence.</p>
+          <div class="social-links">
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="Instagram">📷</a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html#oil-gas">Oil & Gas</a></li>
+            <li><a href="services.html#renewable">Renewable Energy</a></li>
+            <li><a href="services.html#construction">Construction</a></li>
+            <li><a href="services.html#talent">Talent Solutions</a></li>
+          </ul>
+        </div>
+        <div class="footer-section footer-contact">
+          <h4>Contact Us</h4>
+          <p><strong>HQ:</strong> Istanbul, Turkey</p>
+          <p><strong>Phone:</strong> +1647 951-2607</p>
+          <p><strong>Email:</strong> <a href="mailto:info@kryscon.com">info@kryscon.com</a></p>
+          <p><strong>Business:</strong> <a href="mailto:business@kryscon.com">business@kryscon.com</a></p>
+          <p><strong>Careers:</strong> <a href="mailto:careers@kryscon.com">careers@kryscon.com</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Kryscon Group of Companies. All Rights Reserved.</p>
+        <p>ISO Certified | HSE Compliant | Internationally Recognized</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit(event) {
+      event.preventDefault();
+      
+      const formData = new FormData(event.target);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        company: formData.get('company'),
+        phone: formData.get('phone'),
+        subject: formData.get('subject'),
+        inquiryType: formData.get('inquiry-type'),
+        message: formData.get('message')
+      };
+      
+      // In a real application, this would send the form to a server
+      console.log('Form submitted:', data);
+      
+      // Show confirmation message
+      alert('Thank you for your message! We will be in touch within 24-48 hours.\n\nFor urgent matters, please call us at +1647 951-2607');
+      
+      // Reset the form
+      event.target.reset();
+    }
+
+    function toggleAnswer(element) {
+      const answer = element.nextElementSibling;
+      if (answer.style.display === 'none' || answer.style.display === '') {
+        answer.style.display = 'block';
+        element.style.color = 'var(--secondary-color)';
+      } else {
+        answer.style.display = 'none';
+        element.style.color = 'var(--primary-color)';
+      }
+    }
+  </script>
+
+</body>
+</html>

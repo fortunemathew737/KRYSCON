@@ -1,0 +1,5 @@
+<?php
+// Installer disabled — moved to .disabled for safety after install.
+// Original file moved here by automated script. If you need to run installer,
+// rename this file back to install.php temporarily and remove after use.
+echo "Installer disabled. Rename this file to install.php to run the installer.";

@@ -1,0 +1,15 @@
+﻿# PHP
+vendor/
+.env
+/uploads/
+/storage/
+/deploy.zip
+/deploy-min.zip
+/node_modules/
+/.idea/
+*.log
+# Composer
+composer.lock
+# OS
+Thumbs.db
+.DS_Store

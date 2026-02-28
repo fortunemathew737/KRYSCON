@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    image: careers-php-app
+    container_name: careers_php_app
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - app-network
+
+  db:
+    image: mysql:8.0
+    container_name: careers_php_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: careers
+      MYSQL_ROOT_PASSWORD: secret
+      MYSQL_USER: careers
+      MYSQL_PASSWORD: secret
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "33061:3306"
+    networks:
+      - app-network
+
+  redis:
+    image: redis:6-alpine
+    container_name: careers_php_redis
+    networks:
+      - app-network
+
+volumes:
+  db_data:
+
+networks:
+  app-network:
+    driver: bridge

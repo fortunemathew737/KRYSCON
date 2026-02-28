@@ -1,0 +1,23 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # If the request is for an existing file or directory, serve it directly
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route all other requests to index.php
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Deny access to sensitive files when accidentally placed in webroot
+<FilesMatch "(config.php|.env|composer.json|composer.lock|README.md|vendor)">
+    Require all denied
+</FilesMatch>
+
+# Protect uploads directory if accidentally placed in webroot
+<IfModule mod_authz_core.c>
+    <Directory "uploads">
+        Require all denied
+    </Directory>
+</IfModule>
