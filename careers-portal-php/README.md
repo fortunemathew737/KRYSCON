@@ -71,10 +71,18 @@ Next steps I will implement (per your feature list):
 
 Tell me to `start migrations` to scaffold the full DB schema and initial models/services now.
 
+Both the hardened web installer and the admin 2FA/lockout UI have been implemented. See `INSTALL.md` and `public/admin/user_security.php` for usage.
+
 ## Deploying to shared hosting
 
 - If your host doesn't provide Composer, run `php tools/build_deploy_zip.php` locally to generate `deploy.zip` containing `public/`, `vendor/`, and minimal required files for upload.
 - Keep the main project (configs, src, migrations) outside the webroot when possible and only copy `public/` contents to `public_html`.
+
+## Installer
+
+This project includes a CLI installer at `tools/run_installer.php` which runs migrations and seeds an admin user. This is the recommended and safest installer for shared hosting.
+
+For environments where CLI access is not available, a web installer template exists at `public/install.php.disabled`. To use it temporarily, rename it to `public/install.php`, run it, and then delete or rename it immediately. See `INSTALL.md` for full instructions and security notes.
 
 ## Virus scanning
 

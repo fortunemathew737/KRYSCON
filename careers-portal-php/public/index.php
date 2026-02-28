@@ -13,6 +13,7 @@ require_once __DIR__ . '/../src/Controllers/AuthController.php';
 require_once __DIR__ . '/../src/Controllers/UserController.php';
 require_once __DIR__ . '/../src/Controllers/JobController.php';
 require_once __DIR__ . '/../src/Controllers/ApplicationController.php';
+require_once __DIR__ . '/../src/Controllers/AdminController.php';
 require_once __DIR__ . '/../src/DB.php';
 require_once __DIR__ . '/../src/Services/Auth.php';
 require_once __DIR__ . '/../src/Services/Shortlink.php';
@@ -42,6 +43,10 @@ $router->post('/login', ['App\\Controllers\\UserController', 'login']);
 $router->get('/logout', ['App\\Controllers\\UserController', 'logout']);
 $router->get('/dashboard', ['App\\Controllers\\UserController', 'dashboard']);
 
+// Account 2FA enrollment
+$router->get('/account/2fa', ['App\\Controllers\\UserController', 'show2FA']);
+$router->post('/account/2fa', ['App\\Controllers\\UserController', 'enable2FA']);
+
 // Job create
 $router->get('/job/create', ['App\\Controllers\\JobController', 'createForm']);
 $router->post('/job/create', ['App\\Controllers\\JobController', 'create']);
@@ -58,6 +63,8 @@ $router->get('/admin', function() {
 $router->get('/admin/users', function() {
     require __DIR__ . '/admin_users.php';
 });
+
+$router->get('/admin/applications', ['App\Controllers\AdminController', 'applications']);
 
 // Shortlink redirect
 $router->get('/s/([A-Za-z0-9]+)', function($code) {

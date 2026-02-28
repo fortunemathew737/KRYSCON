@@ -16,6 +16,13 @@ class Auth
         return false;
     }
 
+    public static function loginById(int $id)
+    {
+        if (!isset($_SESSION)) session_start();
+        session_regenerate_id(true);
+        $_SESSION['user_id'] = $id;
+    }
+
     public static function user()
     {
         if (!isset($_SESSION)) session_start();

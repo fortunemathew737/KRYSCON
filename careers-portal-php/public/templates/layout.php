@@ -24,6 +24,14 @@ function render_footer() {
     <footer>
       <p>&copy; <?php echo date('Y'); ?> Careers Portal</p>
     </footer>
+    <script>
+      (function(){
+        var s = document.createElement('script');
+        s.src = '/js/confirm.js';
+        s.defer = true;
+        document.body.appendChild(s);
+      })();
+    </script>
     </body>
     </html>
     <?php

@@ -5,13 +5,42 @@ use App\DB;
 
 class Job
 {
-    public static function findAllPublished(int $limit = 50)
+    public static function findAllPublished(int $page = 1, int $perPage = 20, array $filters = [])
     {
         $pdo = DB::getConnection();
-        $stmt = $pdo->prepare('SELECT * FROM jobs WHERE is_published = 1 ORDER BY created_at DESC LIMIT :limit');
-        $stmt->bindValue('limit', $limit, \PDO::PARAM_INT);
+        $offset = max(0, ($page - 1) * $perPage);
+        $where = ['is_published = 1'];
+        $params = [];
+        if (!empty($filters['location'])) {
+            // allow partial match for location
+            $where[] = 'location LIKE :location';
+            $params['location'] = '%' . $filters['location'] . '%';
+        }
+        if (!empty($filters['type'])) {
+            $where[] = 'type = :type';
+            $params['type'] = $filters['type'];
+        }
+        if (!empty($filters['q'])) {
+            $where[] = '(title LIKE :q OR description LIKE :q)';
+            $params['q'] = '%' . $filters['q'] . '%';
+        }
+        if (!empty($filters['date_from'])) {
+            $where[] = 'created_at >= :date_from';
+            $params['date_from'] = $filters['date_from'];
+        }
+        if (!empty($filters['date_to'])) {
+            $where[] = 'created_at <= :date_to';
+            $params['date_to'] = $filters['date_to'];
+        }
+        $sql = 'SELECT SQL_CALC_FOUND_ROWS * FROM jobs WHERE ' . implode(' AND ', $where) . ' ORDER BY created_at DESC LIMIT :offset, :perPage';
+        $stmt = $pdo->prepare($sql);
+        foreach ($params as $k => $v) $stmt->bindValue($k, $v);
+        $stmt->bindValue('offset', (int)$offset, \PDO::PARAM_INT);
+        $stmt->bindValue('perPage', (int)$perPage, \PDO::PARAM_INT);
         $stmt->execute();
-        return $stmt->fetchAll();
+        $rows = $stmt->fetchAll();
+        $total = (int)$pdo->query('SELECT FOUND_ROWS()')->fetchColumn();
+        return ['data' => $rows, 'total' => $total, 'page' => $page, 'perPage' => $perPage];
     }
 
     public static function findById(int $id)

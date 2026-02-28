@@ -68,5 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <p><a href="/admin/audit_logs.php">View Audit Logs</a></p>
   <p><a href="/admin/audit_dashboard.php">Audit Dashboard</a></p>
   <p><a href="/">Back to site</a></p>
+  <li><a href="/admin/user_security">User Security (2FA / Lockouts)</a></li>
 </body>
 </html>

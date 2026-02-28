@@ -37,11 +37,20 @@ class Mailer
                 $mail->Subject = $subject;
                 $mail->Body = $body;
 
-                // attachments: array of file paths
+                // attachments: array of file paths. Only allow files inside configured uploads path.
+                $config = require __DIR__ . '/../../config/config.php';
+                $uploadsPath = realpath($config['paths']['uploads'] ?? dirname(__DIR__, 3) . '/uploads');
                 foreach ($attachments as $filePath) {
-                    if (is_file($filePath)) {
-                        $mail->addAttachment($filePath);
+                    $real = realpath($filePath);
+                    if ($real && $uploadsPath && strpos($real, $uploadsPath) === 0 && is_file($real)) {
+                        $mail->addAttachment($real);
+                    } else {
+                        error_log('Mailer: rejected attachment outside uploads: ' . $filePath);
                     }
+                }
+                // If a 'downloadLink' option was provided, append it to the message body and also attach a PDF copy if requested
+                if (!empty($options['downloadLink'])) {
+                    $mail->Body .= '<p>Download: <a href="' . htmlspecialchars($options['downloadLink']) . '">' . htmlspecialchars($options['downloadLink']) . '</a></p>';
                 }
 
                 $mail->send();

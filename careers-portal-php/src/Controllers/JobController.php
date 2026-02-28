@@ -9,7 +9,16 @@ class JobController
 {
     public static function list()
     {
-        $jobs = Job::findAllPublished();
+        $page = max(1, (int)($_GET['page'] ?? 1));
+        $perPage = max(5, min(100, (int)($_GET['per_page'] ?? 20)));
+        $filters = [
+            'location' => $_GET['location'] ?? null,
+            'type' => $_GET['type'] ?? null,
+            'q' => $_GET['q'] ?? null,
+        ];
+        $result = Job::findAllPublished($page, $perPage, $filters);
+        $jobs = $result['data'];
+        $total = $result['total'];
         require __DIR__ . '/../../public/templates/jobs.php';
     }
 
